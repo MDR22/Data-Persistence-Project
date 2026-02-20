@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
@@ -10,8 +11,13 @@ public class MainManager : MonoBehaviour
     public int LineCount = 6;
     public Rigidbody Ball;
 
-    public Text ScoreText;
-    public GameObject GameOverText;
+    public TextMeshProUGUI ScoreText;
+    public TextMeshProUGUI GameOverText;
+    public TextMeshProUGUI BestScoreText;
+
+    public GameObject ScoreGO;
+    public GameObject GameOverGO;
+    public GameObject BestScoreGO;
     
     private bool m_Started = false;
     private int m_Points;
@@ -22,6 +28,13 @@ public class MainManager : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
+        //At the start, only show the player score
+        Debug.Log("Should disable game over and best score");
+        ScoreGO.gameObject.SetActive(true);
+        GameOverGO.gameObject.SetActive(false);
+        BestScoreGO.gameObject.SetActive(false);
+        Debug.Log("Did it work?");
+
         const float step = 0.6f;
         int perLine = Mathf.FloorToInt(4.0f / step);
         
@@ -71,6 +84,8 @@ public class MainManager : MonoBehaviour
     public void GameOver()
     {
         m_GameOver = true;
-        GameOverText.SetActive(true);
+
+        BestScoreGO.gameObject.SetActive(true);
+        GameOverGO.gameObject.SetActive(true);
     }
 }
