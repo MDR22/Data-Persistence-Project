@@ -214,6 +214,7 @@ MonoBehaviour:
   m_VerticalAlignment: 256
   m_textAlignment: 65535
   m_characterSpacing: 0
+  m_characterHorizontalScale: 1
   m_wordSpacing: 0
   m_lineSpacing: 0
   m_lineSpacingMax: 0
@@ -356,8 +357,8 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 128639853}
-        m_TargetAssemblyTypeName: StartMenuUIHandler, Assembly-CSharp
-        m_MethodName: StartNew
+        m_TargetAssemblyTypeName: MainManagerStart, Assembly-CSharp
+        m_MethodName: StartNewGame
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -414,11 +415,14 @@ MonoBehaviour:
   m_GameObject: {fileID: 128639847}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ef081a6ba1f9e3e4da72c7c645455644, type: 3}
+  m_Script: {fileID: 11500000, guid: 41b742645bad3d244b6379cca8633fb6, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::StartMenuUIHandler
+  m_EditorClassIdentifier: Assembly-CSharp::MainManagerStart
   aliasText: {fileID: 1588179782}
   playerAlias: 
+  playerScore: 0
+  highScore: 0
+  highScoreAlias: 
 --- !u!1 &183661549
 GameObject:
   m_ObjectHideFlags: 0
@@ -618,6 +622,7 @@ MonoBehaviour:
   m_VerticalAlignment: 512
   m_textAlignment: 65535
   m_characterSpacing: 0
+  m_characterHorizontalScale: 1
   m_wordSpacing: 0
   m_lineSpacing: 0
   m_lineSpacingMax: 0
@@ -684,14 +689,14 @@ Light:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 299702162}
   m_Enabled: 1
-  serializedVersion: 11
+  serializedVersion: 12
   m_Type: 1
   m_Color: {r: 1, g: 0.95686275, b: 0.8392157, a: 1}
   m_Intensity: 1
   m_Range: 10
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
-  m_CookieSize: 10
+  m_CookieSize2D: {x: 10, y: 10}
   m_Shadows:
     m_Type: 2
     m_Resolution: -1
@@ -785,7 +790,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 41b742645bad3d244b6379cca8633fb6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MainManagerStart
+  aliasText: {fileID: 1588179782}
   playerAlias: 
+  playerScore: 0
+  highScore: 0
+  highScoreAlias: 
 --- !u!4 &436006868
 Transform:
   m_ObjectHideFlags: 0
@@ -917,6 +926,7 @@ MonoBehaviour:
   m_VerticalAlignment: 256
   m_textAlignment: 65535
   m_characterSpacing: 0
+  m_characterHorizontalScale: 1
   m_wordSpacing: 0
   m_lineSpacing: 0
   m_lineSpacingMax: 0
@@ -1436,6 +1446,7 @@ MonoBehaviour:
   m_VerticalAlignment: 256
   m_textAlignment: 65535
   m_characterSpacing: 0
+  m_characterHorizontalScale: 1
   m_wordSpacing: 0
   m_lineSpacing: 0
   m_lineSpacingMax: 0

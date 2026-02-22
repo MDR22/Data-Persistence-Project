@@ -24,16 +24,21 @@ public class MainManager : MonoBehaviour
     
     private bool m_GameOver = false;
 
+    //private int playerScore;
+    //private int highScore;
+    //private string highScoreAlias;
+
     
     // Start is called before the first frame update
     void Start()
     {
         //At the start, only show the player score
-        Debug.Log("Should disable game over and best score");
         ScoreGO.gameObject.SetActive(true);
         GameOverGO.gameObject.SetActive(false);
         BestScoreGO.gameObject.SetActive(false);
-        Debug.Log("Did it work?");
+
+        //Set player alias in the score text
+        ScoreText.text = $"{MainManagerStart.Instance.playerAlias} : 0";
 
         const float step = 0.6f;
         int perLine = Mathf.FloorToInt(4.0f / step);
@@ -78,14 +83,24 @@ public class MainManager : MonoBehaviour
     void AddPoint(int point)
     {
         m_Points += point;
-        ScoreText.text = $"Score : {m_Points}";
+        ScoreText.text = $"{MainManagerStart.Instance.playerAlias} : {m_Points}";
     }
 
     public void GameOver()
     {
         m_GameOver = true;
 
+        //Determine if high score achieved
+        MainManagerStart.Instance.playerScore = m_Points;
+
+        MainManagerStart.Instance.DetermineHighScore();
+
+        //Display the high score alias and score
+        BestScoreText.text = $"Best Score\n{MainManagerStart.Instance.highScoreAlias}: {MainManagerStart.Instance.highScore}";
+
         BestScoreGO.gameObject.SetActive(true);
         GameOverGO.gameObject.SetActive(true);
+
+
     }
 }
