@@ -103,4 +103,10 @@ public class MainManager : MonoBehaviour
 
 
     }
+
+    private void OnApplicationQuit()
+    {
+        MainManagerStart.Instance.SaveHighScoreData();
+        Debug.Log("Application has been exited. What is high score now? It is " + MainManagerStart.Instance.highScore + "and alias is " + MainManagerStart.Instance.highScoreAlias);
+    }
 }

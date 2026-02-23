@@ -2,6 +2,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.SocialPlatforms.Impl;
+using System.IO;
 
 public class MainManagerStart : MonoBehaviour
 {
@@ -30,6 +31,8 @@ public class MainManagerStart : MonoBehaviour
 
         //Set highscore to 0 to start
         highScore = 0;
+        LoadHighScoreData();
+        Debug.Log("What is high score now? It is " + highScore + "and alias is " + highScoreAlias);
     }
 
     public void StartNewGame()
@@ -53,5 +56,43 @@ public class MainManagerStart : MonoBehaviour
         //Debug.Log("highScoreAlias is " + highScoreAlias);
 
     }
-    
+
+    //Creating save files
+    [System.Serializable]
+    class SaveData
+    {
+        public int highScore;
+        public string highScoreAlias;
+    }
+
+    public void SaveHighScoreData()
+    {
+        SaveData data = new SaveData();
+        data.highScore = highScore;
+        data.highScoreAlias = highScoreAlias;
+
+        string json = JsonUtility.ToJson(data);
+
+        File.WriteAllText(Application.persistentDataPath + "/savefile.json", json);
+    }
+
+    public void LoadHighScoreData()
+    {
+        string path = Application.persistentDataPath + "/savefile.json";
+        if (File.Exists(path))
+        {
+            string json = File.ReadAllText(path);
+            SaveData data = JsonUtility.FromJson<SaveData>(json);
+
+            highScore = data.highScore;
+            highScoreAlias = data.highScoreAlias;
+        }
+    }
+
+    private void OnApplicationQuit()
+    {
+        SaveHighScoreData();
+        Debug.Log("Application has been exited. What is high score now? It is " + highScore + "and alias is " + highScoreAlias);
+    }
+
 }
